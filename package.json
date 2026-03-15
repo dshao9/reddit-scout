@@ -1,0 +1,28 @@
+{
+  "name": "reddit-scout",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run server\" \"npm run client\"",
+    "server": "node --experimental-sqlite server.js",
+    "client": "vite client",
+    "build": "vite build client",
+    "start": "npm run build && node --experimental-sqlite server.js",
+    "scout": "node --experimental-sqlite scout.js",
+    "scout:dry": "node --experimental-sqlite scout.js --dry-run",
+    "scout:chase": "node --experimental-sqlite scout.js --product chase",
+    "scout:contracts": "node --experimental-sqlite scout.js --product contracts",
+    "scout:envapp": "node --experimental-sqlite scout.js --product envapp",
+    "scout:mealplanner": "node --experimental-sqlite scout.js --product mealplanner"
+  },
+  "dependencies": {
+    "express": "^4.18.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^5.4.11"
+  }
+}
